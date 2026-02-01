@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+  body {
+    height: 100vh;
+    margin: 0;
+    background: #ffd6e7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  button {
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes { background: #ff4d6d; color: white; }
+  #no  { background: #ddd; position: absolute; }
+
+  .emoji {
+    width: 26px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>
+    <img class="emoji" src="https://twemoji.maxcdn.com/v/latest/72x72/1f496.png">
+    Nani, will you be my Valentine?
+  </h2>
+
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+
+  <p style="font-size:12px;color:gray;">
+    don't choose No
+    <img class="emoji" src="https://twemoji.maxcdn.com/v/latest/72x72/1f608.png">
+  </p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+function moveNo() {
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top  = Math.random() * 80 + "vh";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      background:#ffd6e7;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      font-family:system-ui, sans-serif;
+    ">
+
+      <h1 style="color:#ff4d6d;">
+        I know you're always my girl
+        <img class="emoji" src="https://twemoji.maxcdn.com/v/latest/72x72/1f618.png">
+        <img class="emoji" src="https://twemoji.maxcdn.com/v/latest/72x72/1fac2.png">
+      </h1>
+
+      <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+           style="width:240px;border-radius:20px;margin-top:20px;">
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
